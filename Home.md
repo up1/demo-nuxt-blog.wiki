@@ -1,1 +1,3 @@
-Welcome to the demo-nuxt-blog wiki!
+# List of workshops
+* [Login page](login-page)
+* [Register page](register-page)
