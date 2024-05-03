@@ -228,3 +228,61 @@ const onSubmit = handleSubmit(async (values) => {
     </form>
 </template>
 ```
+
+## 4. Use auth state in menu
+
+### File `/MyHeader/MyHeader.vue`
+```
+<script setup lang="ts">
+import { authStore } from '~/stores/auth';
+const auth = authStore();
+</script>
+
+
+<template>
+  <header class="top-0 bg-white z-10 p-0.5">
+    <nav class="py-2 px-4">
+      <div class="container mx-auto px-4 flex justify-between items-center">
+        <div class="flex items-center">
+          <MyHeaderAppLogo />
+        </div>
+        <div class="menu">
+          <MyHeaderMemberMenu v-if="auth.isAuthenticated" />
+          <MyHeaderGuestMenu v-else />
+        </div>
+      </div>
+    </nav>
+  </header>
+</template>
+```
+
+### Create file `/MyHeader/MemberMenu.vue`
+```
+<script setup lang="ts">
+import { authStore } from '~/stores/auth';
+const auth = authStore();
+
+const route = useRoute();
+const menuItems = [
+    { name: 'Home', href: '/', routeName: 'index' },
+    { name: 'New Blog', href: '/blog/new', routeName: 'blog-new' },
+    { name: 'Settings', href: '/user/settings', routeName: 'user-settings' },
+    {
+        name: auth.currentUser?.username,
+        href: '/@' + auth.currentUser?.username,
+        routeName: '@' + auth.currentUser?.username,
+    },
+];
+</script>
+
+<template>
+    <ul class="list-none">
+        <li v-for="item in menuItems" :key="item.name" class="float-left text-sm ml-4">
+            <NuxtLink :href="item.href" class="block py-1 px-2 text-gray-500 hover:text-gray-800"
+                :class="{ 'text-gray-800': route.name === item.routeName }">
+                {{ item.name }}
+            </NuxtLink>
+        </li>
+    </ul>
+</template>
+```
