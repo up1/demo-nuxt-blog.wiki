@@ -138,6 +138,7 @@ export const authStore = defineStore({
         },
         signOut() {
             this.currentUser = undefined;
+            this.$reset();
         },
     },
     persist: true,
